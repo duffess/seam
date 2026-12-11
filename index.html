@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seam · Ache as falhas da sua IA antes do seu usuário</title>
+  <meta name="description" content="Seam avalia cada resposta do seu modelo em produção, encontra a falha e sugere o conserto antes de virar reclamação. Marca fictícia, feita para estudo de design.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js'); history.scrollRestoration = 'manual';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calmo');</script>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/tanker-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="preload" as="image" href="/img/olho-tela-poster.webp" media="(min-width: 961px)">
+  <link rel="preload" as="image" href="/img/olho-cel-poster.webp" media="(max-width: 960px)">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- tela de carregamento: o contador sobe, a fenda atravessa a tela e a tela se parte ao meio -->
+  <div class="carga" data-carga aria-hidden="true">
+    <div class="carga__metade carga__metade--a"></div>
+    <div class="carga__metade carga__metade--b"></div>
+    <svg class="carga__fenda" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline data-carga-fenda points=""/></svg>
+    <span class="carga__marca"><svg viewBox="0 0 120 28"><use href="#logo"/></svg></span>
+    <span class="mono carga__num" data-carga-num>000</span>
+  </div>
+
+  <header class="topo" data-topo>
+    <a class="marca" href="#" aria-label="Seam, início">
+      <svg class="marca__svg" viewBox="0 0 120 28" aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#produto">Produto</a>
+      <a href="#painel">Painel</a>
+      <a href="#precos">Preços</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="topo__dir">
+      <span class="mono topo__hora" data-hora>SP 00:00:00</span>
+      <a class="botao botao--ouro" href="#comecar">Começar grátis</a>
+    </div>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 120 28">
+      <text x="0" y="24" font-family="Tanker, Impact, sans-serif" font-size="30" letter-spacing="0.5" fill="currentColor">SEAM</text>
+      <path d="M2 14 L20 11 L31 16 L44 9 L58 15 L71 12" fill="none" stroke="#c9a24a" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main id="conteudo">
+    <!-- 1. HERO em tela cheia: o olho por trás e o título partido por uma fenda, que a rolagem costura -->
+    <section class="hero" aria-labelledby="hero-t">
+      <!-- o olho em vídeo (8 s em laço; o pôster é o primeiro quadro do próprio arquivo). O arquivo do celular é de pé. -->
+      <div class="hero__fundo" aria-hidden="true">
+        <video data-hero-video muted loop playsinline preload="auto" width="1600" height="900"></video>
+        <script>(() => {
+          const v = document.querySelector('[data-hero-video]');
+          const cel = matchMedia('(max-width: 960px)').matches;
+          v.poster = cel ? '/img/olho-cel-poster.webp' : '/img/olho-tela-poster.webp';
+          v.src = cel ? '/video/olho-cel.mp4' : '/video/olho-tela.mp4';
+        })();</script>
+      </div>
+      <div class="hero__veu" aria-hidden="true"></div>
+      <div class="regua regua--x" aria-hidden="true"></div>
+
+      <h1 id="hero-t" class="sr">Seu modelo vai rachar. A gente acha antes.</h1>
+      <div class="partido" data-partido aria-hidden="true">
+        <p class="partido__t partido__t--a" data-parte="a">Seu modelo<br>vai rachar.</p>
+        <p class="partido__t partido__t--b" data-parte="b">Seu modelo<br>vai rachar.</p>
+        <svg class="partido__fenda" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline data-fenda-linha points=""/></svg>
+      </div>
+
+      <div class="hero__alvo" data-alvo aria-hidden="true">
+        <span class="sel"><i></i><i></i><i></i><i></i></span>
+        <span class="mono etq">alucinação 0,82</span>
+      </div>
+      <div class="hero__pe">
+        <div class="hero__txt">
+          <p class="hero__serif">A gente acha antes.</p>
+          <p class="hero__sub">O Seam avalia cada resposta da sua IA em produção, encontra a falha e sugere o conserto antes de virar reclamação.</p>
+          <div class="hero__ctas">
+            <a class="botao botao--ouro botao--g" href="#comecar">Começar grátis</a>
+            <a class="botao botao--fio botao--g" href="#painel">Ver o painel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOGOS -->
+    <section class="logos" aria-label="Empresas fictícias que usam o Seam">
+      <ul class="logos__lista">
+        <li>NORTHWIND</li><li>Halcyon</li><li>KESTREL/AI</li><li>orbita</li><li>Lumen Labs</li><li>VANTA&amp;CO</li>
+      </ul>
+    </section>
+
+    <!-- 3. O PROBLEMA (claro) -->
+    <section class="problema claro" id="produto" aria-labelledby="problema-t">
+      <div class="problema__foto">
+        <img src="/img/busto.webp" alt="Busto de porcelana branca com rachaduras preenchidas de ouro, a técnica japonesa do kintsugi" width="1400" height="1866" loading="lazy">
+      </div>
+      <div class="problema__txt">
+        <h2 id="problema-t" class="h2" data-costura>
+          <span class="costura__a">Toda IA</span><span class="costura__b">racha.</span>
+        </h2>
+        <p class="corpo">Em produção, o modelo inventa, desvia do tom e fica caro sem ninguém ver. Quem percebe primeiro é o seu cliente.</p>
+        <dl class="dados">
+          <div class="dados__1"><dt>das alucinações chegam ao usuário</dt><dd><span data-conta="38">0</span>%</dd></div>
+          <div><dt>dias até alguém notar</dt><dd><span data-conta="9">0</span></dd></div>
+          <div><dt>do custo vem de 5% das chamadas</dt><dd><span data-conta="41">0</span>%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4. COMO FUNCIONA -->
+    <section class="como" aria-labelledby="como-t">
+      <h2 id="como-t" class="h2 como__t">Da chamada <em>ao conserto</em></h2>
+      <ol class="passos">
+        <li class="passo">
+          <div class="passo__foto"><img src="/img/olho-faixa.webp" alt="" width="1600" height="900" loading="lazy"></div>
+          <h3>Conecta em 3 linhas</h3>
+          <p>Um SDK em volta da sua chamada ao modelo. O seu produto continua igual.</p>
+          <pre class="codigo"><code><span class="c-k">import</span> seam <span class="c-k">from</span> <span class="c-s">'seam'</span>
+seam.<span class="c-f">init</span>({ chave: <span class="c-s">'sk_…'</span> })
+<span class="c-k">const</span> r = <span class="c-k">await</span> seam
+  .<span class="c-f">wrap</span>(modelo).<span class="c-f">run</span>(prompt)</code></pre>
+        </li>
+        <li class="passo">
+          <div class="passo__foto"><img src="/img/mao-escura.webp" alt="" width="1200" height="1500" loading="lazy"></div>
+          <h3>Avalia cada resposta</h3>
+          <p>Fidelidade, tom, custo e segurança, em paralelo, sem atrasar o usuário.</p>
+        </li>
+        <li class="passo">
+          <div class="passo__foto"><img src="/img/mao-ouro.webp" alt="" width="1200" height="1500" loading="lazy"></div>
+          <h3>Sugere o conserto</h3>
+          <p>Um ajuste no prompt, um guardrail ou a volta para a versão boa. Você aprova com um clique.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. O PAINEL: o título num quadro de seleção, que cresce e sai do quadro com a rolagem -->
+    <section class="painel" id="painel" aria-labelledby="painel-t">
+      <div class="estoura" data-estoura>
+        <div class="estoura__quadro" data-estoura-quadro aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <span class="mono estoura__med" data-estoura-med>W 0 × H 0</span>
+        </div>
+        <h2 id="painel-t" class="h2 estoura__t" data-estoura-t>A falha aparece <em>antes</em> do ticket.</h2>
+      </div>
+
+      <div class="ui" data-ui>
+        <div class="ui__regua mono" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1000</span></div>
+        <aside class="ui__camadas" aria-label="Camadas">
+          <p class="mono ui__tit">Camadas</p>
+          <ul>
+            <li class="on"><span>Respostas</span><b class="mono">12.481</b></li>
+            <li><span>Alertas</span><b class="mono ouro">3</b></li>
+            <li><span>Consertos</span><b class="mono">1</b></li>
+            <li><span>Custo</span><b class="mono">US$ 214</b></li>
+          </ul>
+          <p class="mono ui__tit">Modelo</p>
+          <p class="mono ui__val">suporte-v4</p>
+        </aside>
+        <div class="ui__lista" role="table" aria-label="Respostas recentes">
+          <div class="ui__linha ui__linha--cab mono" role="row"><span role="columnheader">id</span><span role="columnheader">pergunta</span><span role="columnheader">nota</span><span role="columnheader">custo</span></div>
+          <div class="ui__linha" role="row"><span class="mono" role="cell">8809</span><span role="cell">Qual o prazo de entrega para Recife?</span><span class="mono" role="cell">0,97</span><span class="mono" role="cell">$0,002</span></div>
+          <div class="ui__linha" role="row"><span class="mono" role="cell">8810</span><span role="cell">Posso trocar o plano no meio do mês?</span><span class="mono" role="cell">0,95</span><span class="mono" role="cell">$0,003</span></div>
+          <div class="ui__linha ui__linha--fenda" role="row" data-fenda-linha-ui>
+            <span class="mono" role="cell">8812</span><span role="cell">Vocês têm loja em Lisboa?</span><span class="mono" role="cell">0,18</span><span class="mono" role="cell">$0,004</span>
+            <span class="ui__sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="ui__linha" role="row"><span class="mono" role="cell">8813</span><span role="cell">Como cancelo a assinatura?</span><span class="mono" role="cell">0,93</span><span class="mono" role="cell">$0,002</span></div>
+          <div class="ui__linha" role="row"><span class="mono" role="cell">8814</span><span role="cell">O app funciona offline?</span><span class="mono" role="cell">0,96</span><span class="mono" role="cell">$0,002</span></div>
+        </div>
+        <div class="ui__alerta" data-alerta>
+          <p class="mono ui__tit ouro">Alucinação na 8812</p>
+          <p class="ui__alerta-t">O modelo disse que existe uma loja em Lisboa. Na sua base não há nenhuma.</p>
+          <pre class="codigo codigo--p"><code><span class="c-r">- Responda sobre as lojas.</span>
+<span class="c-a">+ Responda só com as lojas da base.</span>
+<span class="c-a">+ Se não houver, diga que não há.</span></code></pre>
+          <button class="botao botao--ouro" type="button" data-costurar>Aplicar conserto</button>
+          <p class="mono ui__ok" data-ok hidden>Conserto aplicado</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DEPOIMENTOS (claro) -->
+    <section class="vozes claro" aria-labelledby="vozes-t">
+      <h2 id="vozes-t" class="sr">Depoimentos</h2>
+      <figure class="voz">
+        <img src="/img/estatua.webp" alt="" width="1200" height="1600" loading="lazy">
+        <blockquote>“A gente descobria as alucinações pelo suporte. Agora o Seam avisa antes, com o conserto pronto.”</blockquote>
+        <figcaption class="mono">Rafael M., CTO da Halcyon</figcaption>
+      </figure>
+      <figure class="voz">
+        <img src="/img/cabeca.webp" alt="" width="1200" height="1500" loading="lazy">
+        <blockquote>“Cortamos 31% do custo do modelo na primeira semana. As chamadas caras estavam escondidas.”</blockquote>
+        <figcaption class="mono">Júlia T., head de IA da orbita</figcaption>
+      </figure>
+    </section>
+
+    <!-- 7. PREÇOS -->
+    <section class="precos" id="precos" aria-labelledby="precos-t">
+      <h2 id="precos-t" class="h2 precos__t">Comece de graça</h2>
+      <div class="planos">
+        <article class="plano">
+          <h3 class="mono">Fio</h3>
+          <p class="plano__p"><b>US$ 0</b> /mês</p>
+          <ul><li>10 mil respostas por mês</li><li>Alertas por e-mail</li><li>1 modelo</li></ul>
+          <a class="botao botao--fio" href="#comecar">Começar grátis</a>
+        </article>
+        <article class="plano plano--d">
+          <h3 class="mono">Costura</h3>
+          <p class="plano__p"><b>US$ 49</b> /mês</p>
+          <ul><li>500 mil respostas por mês</li><li>Consertos sugeridos com um clique</li><li>Modelos ilimitados</li><li>Slack e webhooks</li></ul>
+          <a class="botao botao--ouro" href="#comecar">Testar 14 dias grátis</a>
+        </article>
+        <article class="plano">
+          <h3 class="mono">Ouro</h3>
+          <p class="plano__p"><b>Sob medida</b></p>
+          <ul><li>Respostas ilimitadas</li><li>Roda na sua nuvem</li><li>SSO e auditoria</li></ul>
+          <a class="botao botao--fio" href="#comecar">Falar com a gente</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. PERGUNTAS: uma aberta por vez, com altura animada -->
+    <section class="perguntas claro" id="perguntas" aria-labelledby="perguntas-t">
+      <h2 id="perguntas-t" class="h2">Perguntas</h2>
+      <div class="lista-p" data-perguntas>
+        <div class="p">
+          <h3><button type="button" aria-expanded="false" aria-controls="r1" id="q1">O Seam atrasa as respostas da minha IA?</button></h3>
+          <div class="p__r" id="r1" role="region" aria-labelledby="q1" hidden><p>Não. A avaliação acontece em paralelo, depois que a resposta já saiu para o usuário.</p></div>
+        </div>
+        <div class="p">
+          <h3><button type="button" aria-expanded="false" aria-controls="r2" id="q2">Funciona com qualquer modelo?</button></h3>
+          <div class="p__r" id="r2" role="region" aria-labelledby="q2" hidden><p>Funciona com qualquer modelo que você chama por API. O SDK só envolve a chamada.</p></div>
+        </div>
+        <div class="p">
+          <h3><button type="button" aria-expanded="false" aria-controls="r3" id="q3">Meus dados saem da minha empresa?</button></h3>
+          <div class="p__r" id="r3" role="region" aria-labelledby="q3" hidden><p>No plano Ouro, o Seam roda dentro da sua nuvem e nada sai de lá.</p></div>
+        </div>
+        <div class="p">
+          <h3><button type="button" aria-expanded="false" aria-controls="r4" id="q4">O conserto é aplicado sozinho?</button></h3>
+          <div class="p__r" id="r4" role="region" aria-labelledby="q4" hidden><p>Só se você quiser. Por padrão, o Seam sugere e você aprova.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CHAMADA FINAL: uma placa de porcelana rachada em 3D; as fendas enchem de ouro com a rolagem -->
+    <section class="final" id="comecar" aria-labelledby="final-t">
+      <canvas class="placa" data-placa aria-hidden="true"></canvas>
+      <div class="final__veu" aria-hidden="true"></div>
+      <div class="final__txt">
+        <h2 id="final-t" class="final__t">Feche as<br><em>fendas.</em></h2>
+        <p class="final__sub">Conecte em 3 linhas e veja a primeira falha hoje.</p>
+        <a class="botao botao--ouro botao--g" href="#comecar">Começar grátis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <svg class="rodape__marca" viewBox="0 0 120 28" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="rodape__linhas mono">
+      <span>Seam é uma marca fictícia, feita para estudo de design. Clientes, números e depoimentos são inventados.</span>
+      <span>Fotos do Unsplash</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
