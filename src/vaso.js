@@ -83,8 +83,8 @@ export function iniciaVaso(tela, { calmo = false } = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const largo = w > 960;
-    grupo.position.set(largo ? 1.35 : 0, largo ? -0.05 : -0.55, 0);
-    grupo.scale.setScalar(largo ? 0.78 : 0.6);
+    grupo.position.set(largo ? 1.35 : 0, largo ? -0.05 : 0.62, 0);
+    grupo.scale.setScalar(largo ? 0.78 : 0.5);
   }
   ajusta();
   addEventListener('resize', ajusta);
@@ -109,7 +109,7 @@ export function iniciaVaso(tela, { calmo = false } = {}) {
       ry += ((t * 0.18 + mx * 0.6) - ry) * 0.05;
       rx += ((my * 0.18) - rx) * 0.05;
       grupo.rotation.set(rx, ry, 0.08);
-      grupo.position.y = (tela.clientWidth > 960 ? -0.05 : -0.55) + Math.sin(t * 0.8) * 0.03;
+      grupo.position.y = (tela.clientWidth > 960 ? -0.05 : 0.62) + Math.sin(t * 0.8) * 0.03;
     }
     renderer.render(cena, camera);
   }

@@ -5,3 +5,5 @@ dist/
 # originais grandes (as versões tratadas estão em public/img)
 fonte/*.jpg
 fonte/*.png
+
+.vercel
